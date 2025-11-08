@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Combined Lab Exercises</title>
+    <!-- Add jQuery -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Combined and Simplified CSS -->
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Inter", sans-serif;
+            display: flex;
+            flex-direction: column; /* Stack items vertically */
+            align-items: center;     /* Center items horizontally */
+            min-height: 100vh;
+            background-color: #f0f2f5;
+            margin: 0;
+            padding: 20px; /* Add padding for spacing */
+            gap: 20px;     /* Add gap between containers */
+            box-sizing: border-box;
+        }
+
+        /* Shared container style for both apps */
+        .container {
+            background-color: #ffffff;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            padding: 24px;
+            width: 100%; /* Use 100% width for responsiveness */
+            max-width: 440px; /* Max width to fit calculator */
+            box-sizing: border-box;
+        }
+
+        h2 {
+            text-align: center;
+            color: #333;
+            margin-top: 0;
+            margin-bottom: 24px;
+        }
+
+        /* === Calculator Styles === */
+        .input-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 20px;
+        }
+
+        #result {
+            background-color: #f4f4f4;
+            color: #333;
+            font-weight: bold;
+            border: 1px solid #bbb;
+        }
+
+        .button-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn {
+            padding: 12px;
+            font-size: 1em;
+            font-weight: 500;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.1s ease;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-op {
+            background-color: #007bff;
+            color: white;
+        }
+
+        .btn-op:hover {
+            background-color: #0056b3;
+        }
+
+        .clear-container {
+            display: grid;
+            grid-template-columns: 3fr 1fr;
+            gap: 10px;
+            align-items: center;
+        }
+        
+        .btn-clear {
+            background-color: #dc3545;
+            color: white;
+        }
+
+        .btn-clear:hover {
+            background-color: #c82333;
+        }
+
+        /* === Converter Styles === */
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 500;
+            color: #555;
+        }
+
+        /* Shared input/select styles */
+        input[type="number"],
+        input[type="text"],
+        select {
+            width: 100%;
+            padding: 12px;
+            box-sizing: border-box; 
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 1em;
+        }
+
+        .result-box {
+            margin-top: 24px;
+            padding: 16px;
+            border-radius: 6px;
+            background-color: #e6f7ff;
+            border: 1px solid #b3e0ff;
+            font-size: 1.1em;
+            font-weight: 600;
+            color: #0056b3;
+            text-align: center;
+            min-height: 2.5em;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 480px) {
+            .button-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .clear-container {
+                grid-template-columns: 1fr;
+            }
+            #result {
+                margin-bottom: 10px; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Question 1: Simple Calculator -->
+    <div class="container">
+        <h2>Simple calculator</h2>
+        
+        <div class="input-grid">
+            <input type="number" id="num1" placeholder="NUMBER e.g. 1337">
+            <input type="number" id="num2" placeholder="NUMBER e.g. 2108">
+        </div>
+
+        <div class="button-grid">
+            <button id="add" class="btn btn-op">+ Add</button>
+            <button id="subtract" class="btn btn-op">- Subtract</button>
+            <button id="divide" class="btn btn-op">/ Divide</button>
+            <button id="multiply" class="btn btn-op">* Multiply</button>
+        </div>
+
+        <div class="clear-container">
+            <input type="text" id="result" placeholder="Result" disabled>
+            <button id="clear" class="btn btn-clear">Clear</button>
+        </div>
+    </div>
+
+    <!-- Question 3: Currency Converter -->
+    <div class="container">
+        <h2>Currency Converter</h2>
+        
+        <div class="form-group">
+            <label for="amount">Amount:</label>
+            <input type="number" id="amount" placeholder="Enter amount" value="2">
+        </div>
+
+        <div class="form-group">
+            <label for="fromCurrency">From:</label>
+            <select id="fromCurrency">
+                <option value="USD" selected>US Dollar (USD)</option>
+                <option value="INR">Indian Rupee (INR)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="JPY">Japanese Yen (JPY)</option>
+                <option value="GBP">British Pound (GBP)</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="toCurrency">To:</label>
+            <select id="toCurrency">
+                <option value="USD">US Dollar (USD)</option>
+                <option value="INR" selected>Indian Rupee (INR)</option>
+                <option value="EUR">Euro (EUR)</option>
+                <option value="JPY">Japanese Yen (JPY)</option>
+                <option value="GBP">British Pound (GBP)</option>
+            </select>
+        </div>
+
+        <div id="currencyResult" class="result-box"></div>
+    </div>
+
+    <!-- Combined JavaScript for both apps -->
+    <script>
+        // Wait for the DOM to be fully loaded using jQuery
+        $(document).ready(function() {
+            
+            // --- Calculator (Q1) Script ---
+            
+            // Helper function to get numbers for calculator
+            function getNumbers() {
+                const num1 = parseFloat($("#num1").val());
+                const num2 = parseFloat($("#num2").val());
+                
+                if (isNaN(num1) || isNaN(num2)) {
+                    $("#result").val("Error: Invalid Input"); // Use .val() for input
+                    return null;
+                }
+                return { num1, num2 };
+            }
+
+            // Event Listeners for Calculator Operations
+            $("#add").click(function() {
+                const nums = getNumbers();
+                if (nums) {
+                    $("#result").val(nums.num1 + nums.num2);
+                }
+            });
+
+            $("#subtract").click(function() {
+                const nums = getNumbers();
+                if (nums) {
+                    $("#result").val(nums.num1 - nums.num2);
+                }
+            });
+
+            $("#multiply").click(function() {
+                const nums = getNumbers();
+                if (nums) {
+                    $("#result").val(nums.num1 * nums.num2);
+                }
+            });
+
+            $("#divide").click(function() {
+                const nums = getNumbers();
+                if (nums) {
+                    if (nums.num2 === 0) {
+                        $("#result").val("Error: Cannot divide by zero");
+                    } else {
+                        $("#result").val(nums.num1 / nums.num2);
+                    }
+                }
+            });
+            
+            // Event Listener for Clear Button
+            $("#clear").click(function() {
+                $("#num1").val("");
+                $("#num2").val("");
+                $("#result").val("");
+            });
+
+            // --- Currency Converter (Q3) Script ---
+
+            const conversionRates = {
+                "USD": 1.0,
+                "INR": 83.335, // Based on 2 USD = 166.67 INR
+                "EUR": 0.92,   // Example rate
+                "JPY": 150.0,  // Example rate
+                "GBP": 0.80    // Example rate
+            };
+            
+            // Function to perform conversion
+            function convertCurrency() {
+                const amount = parseFloat($("#amount").val());
+                const fromCurrency = $("#fromCurrency").val();
+                const toCurrency = $("#toCurrency").val();
+                
+                if (isNaN(amount) || amount <= 0) {
+                    $("#currencyResult").html("Converted Amount: ..."); // Use .html() for div
+                    return;
+                }
+
+                const amountInUSD = amount / conversionRates[fromCurrency];
+                const convertedAmount = amountInUSD * conversionRates[toCurrency];
+                
+                $("#currencyResult").html(`Converted Amount: ${convertedAmount.toFixed(2)} ${toCurrency}`);
+            }
+
+            // Event Listeners for Converter
+            // Using .on() which is the standard jQuery way
+            // 'input' is more robust than 'keyup' (handles paste)
+            // 'change' is correct for dropdowns
+            $("#amount").on("input", convertCurrency);
+            $("#fromCurrency").on("change", convertCurrency);
+            $("#toCurrency").on("change", convertCurrency);
+
+            // Initial Calculation for Converter
+            convertCurrency();
+        });
+    </script>
+
+</body>
+</html>
